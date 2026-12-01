@@ -1,6 +1,6 @@
 # Gaurav Bomra - AccuKnox AI Security Engineer (Trainee) Assignment
 
-Email: gauravdevxd@gmail.com | Phone: +91 9350661422 | GitHub: github.com/GauravFrr | LinkedIn: linkedin.com/in/gauravstack
+Email: gauravdevxd@gmail.com | GitHub: github.com/GauravFrr | LinkedIn: linkedin.com/in/gauravstack
 
 ## Problem Statement 1
 
