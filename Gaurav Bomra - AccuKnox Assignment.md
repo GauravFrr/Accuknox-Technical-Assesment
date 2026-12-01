@@ -30,9 +30,9 @@ It is a multi-agent system with tool calling, memory, a human-in-the-loop approv
 
 ### 5. Most complex database code
 
-Retryv: github.com/GauravFrr/Retryv
+LLM Gateway: github.com/GauravFrr/llm_gateway
 
-Retryv stores document chunks in PostgreSQL with pgvector. Search combines keyword search (BM25) and vector search, then a cross-encoder reranks the results. Getting the schema, the vector index and the hybrid query to work together was the complex part.
+LLM Gateway is a proxy in front of several LLM providers (Gemini, Claude, Groq, Ollama). It keeps rate limits and budgets in Redis with a Lua token-bucket script, uses PostgreSQL as its database, and uses a Redis circuit breaker to switch to a fallback provider. The hard part was making the Lua script, the Redis state and the Postgres data agree when many requests come at once. A Lua bug had silently turned rate limiting off, and a connection pool of 5 was queuing requests under 50 users, so I raised it to 50.
 
 ## Assignment 2
 
@@ -72,7 +72,7 @@ An embedding model turns text into a list of numbers (a vector). Texts with simi
 - Metadata filters, joins and access rules are normal SQL. Restricted documents can use the same permission logic as the rest of the app.
 - One database for everything, so less to run and less to secure.
 - It supports HNSW indexes, and 200k vectors is easy for it.
-- I already used it in Retryv, so I know how it behaves.
+- I used pgvector with an HNSW index in MemoryOS, so I know how it behaves.
 
 **Where it would not be my pick:** if the data grows to tens of millions of vectors or the query load gets very high, I would look at Qdrant or Milvus. They are built only for vectors and scale better. For this problem that would be extra work with no real gain.
 
