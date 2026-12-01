@@ -1,7 +1,7 @@
 import requests
 import matplotlib.pyplot as plt #IS A LIB TO CREATE CHARTS
 
-SCORES_URL = "https://example.com/api/scores" # assumed data: [{"name": str, "score": number}]
+SCORES_URL = "https://raw.githubusercontent.com/GauravFrr/Accuknox-Technical-Assesment/refs/heads/main/scores.json" # assumed data: [{"name": str, "score": number}]
 SAMPLE = [{"name": "Asha", "score": 78}, {"name": "Ravi", "score": 85},
           {"name": "Meena", "score": 92}, {"name": "Karan", "score": 64}]
 
